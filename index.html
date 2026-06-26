@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Alquimia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #1a0f1e;
+      color: #f5ecd7;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #2d1b36 0%, #1a0f1e 100%);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 32px;
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #c9a84c;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      font-size: 13px;
+      color: #a08171;
+      display: block;
+      margin-top: -4px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: #d4c5a9;
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #c9a84c;
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: #c9a84c;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35) saturate(1.2);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(201, 168, 76, 0.1) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(45, 27, 54, 0.6) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(26, 15, 30, 0.5) 0%, rgba(45, 27, 54, 0.3) 50%, rgba(26, 15, 30, 0.7) 100%);
+    }
+
+    .hero::before {
+      content: '☉ ☽ 🜂 🜁';
+      position: absolute;
+      top: 60px;
+      right: 80px;
+      font-size: 40px;
+      letter-spacing: 30px;
+      opacity: 0.12;
+      color: #c9a84c;
+      transform: rotate(-8deg);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 20px;
+    }
+
+    .hero-symbol {
+      font-size: 50px;
+      opacity: 0.3;
+      margin-bottom: 20px;
+      letter-spacing: 20px;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 700;
+      color: #c9a84c;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero h2 em {
+      font-style: italic;
+      color: #f5ecd7;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 22px);
+      color: #b8a58e;
+      max-width: 600px;
+      margin: 20px auto 36px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .hero .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+      margin: 0 auto 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: transparent;
+      color: #c9a84c;
+      border: 1px solid #c9a84c;
+      font-family: 'Raleway', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #c9a84c;
+      color: #1a0f1e;
+    }
+
+    .btn-filled {
+      background: #c9a84c;
+      color: #1a0f1e;
+    }
+
+    .btn-filled:hover {
+      background: transparent;
+      color: #c9a84c;
+    }
+
+    /* ── Sections general ── */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      color: #c9a84c;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #8a7a6a;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+      margin: 0 auto 12px;
+    }
+
+    /* ── Menu ── */
+    #menu {
+      background: linear-gradient(180deg, #1a0f1e 0%, #23152b 100%);
+      position: relative;
+    }
+
+    #menu::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: rgba(45, 27, 54, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.1);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .menu-item:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .menu-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .menu-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #f5ecd7;
+      margin-bottom: 4px;
+    }
+
+    .menu-item .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #c9a84c;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .menu-item p {
+      color: #8a7a6a;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    /* ── About ── */
+    #about {
+      background: #23152b;
+      position: relative;
+    }
+
+    #about::after {
+      content: '🜂';
+      position: absolute;
+      bottom: 30px;
+      right: 40px;
+      font-size: 100px;
+      opacity: 0.04;
+      color: #c9a84c;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #f5ecd7;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #b8a58e;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .about-text .alchemy-symbols {
+      margin-top: 30px;
+      font-size: 28px;
+      letter-spacing: 14px;
+      color: #c9a84c;
+      opacity: 0.3;
+    }
+
+    .about-image {
+      background: rgba(45, 27, 54, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.1);
+      padding: 0;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .about-image p {
+      color: #8a7a6a;
+      font-style: italic;
+      font-size: 15px;
+      padding: 24px 30px 0;
+    }
+
+    .about-image .quote-author {
+      color: #c9a84c;
+      margin: 8px 0 24px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: linear-gradient(180deg, #23152b 0%, #1a0f1e 100%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .contact-item {
+      padding: 30px;
+    }
+
+    .contact-item .c-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .contact-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #c9a84c;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .contact-item p {
+      color: #b8a58e;
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+      max-width: 280px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .hours-grid .day {
+      color: #8a7a6a;
+      font-size: 14px;
+    }
+
+    .hours-grid .time {
+      color: #f5ecd7;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #130b16;
+      padding: 50px 0 30px;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #c9a84c;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    footer p {
+      color: #5a4a3a;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    footer .social {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    footer .social a {
+      color: #5a4a3a;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    footer .social a:hover {
+      color: #c9a84c;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(201, 168, 76, 0.2);
+      margin: 20px auto;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav a {
+        margin: 0 12px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 70vh;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .hours-grid {
+        max-width: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">☕</span>
+        <div>
+          <h1>Alquimia</h1>
+          <span>Café &amp; Transformación</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menú</a>
+        <a href="#about">Nosotros</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="Gemini_Generated_Image_cp2yqrcp2yqrcp2y.png" alt="Café Alquimia ambiente">
+    </div>
+    <div class="hero-content">
+      <div class="hero-symbol">☉ ☽ 🜂</div>
+      <h2>Café <em>Alquimia</em></h2>
+      <div class="divider"></div>
+      <p>Donde cada taza es una transformación. Descubre el arte de convertir lo simple en extraordinario.</p>
+      <a href="#menu" class="btn">Descubrir menú</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">Nuestra Carta</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">— Elixires para el alma —</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-icon">☕</div>
+          <h3>Espresso Alquímico</h3>
+          <div class="price">€3,50</div>
+          <p>Intenso y profundo. Granos seleccionados tostados bajo la luna llena.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🥛</div>
+          <h3>Capuchino Dorado</h3>
+          <div class="price">€4,20</div>
+          <p>Espuma cremosa con un toque de canela y cúrcuma. Elixir de la mañana.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🍵</div>
+          <h3>Té de los Alquimistas</h3>
+          <div class="price">€3,80</div>
+          <p>Mezcla ancestral de hierbas, jengibre y miel de montaña.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🥤</div>
+          <h3>Smoothie Filosofal</h3>
+          <div class="price">€5,50</div>
+          <p>Mango, maracuyá y espirulina. La poción de la vitalidad eterna.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🥐</div>
+          <h3>Croissant de Oro</h3>
+          <div class="price">€3,20</div>
+          <p>Hojaldre bañado en miel de lavanda con almendras caramelizadas.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-icon">🍫</div>
+          <h3>Chocolate Ritual</h3>
+          <div class="price">€4,50</div>
+          <p>Cacao puro maya con especias. La bebida de los dioses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Nuestra Esencia</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">— Donde el café se convierte en magia —</p>
+
+      <div class="about-content">
+        <div class="about-text">
+          <h3>El Arte de la Transformación</h3>
+          <p>
+            En <strong>Café Alquimia</strong> creemos que el café es más que una bebida: es un 
+            ritual de transformación. Cada grano es seleccionado a mano, cada tueste es 
+            una ceremonia y cada taza es una obra de arte.
+          </p>
+          <p>
+            Inspirados en los antiguos alquimistas que buscaban convertir lo ordinario en 
+            extraordinario, nuestro espacio es un laboratorio de sabores donde lo clásico 
+            se encuentra con lo místico.
+          </p>
+          <p>
+            Ven y descubre cómo lo simple puede convertirse en oro líquido.
+          </p>
+          <div class="alchemy-symbols">☉ 🜂 🜁 🜄 🜃</div>
+        </div>
+        <div class="about-image">
+          <img src="Gemini_Generated_Image_x04468x04468x044.png" alt="Taza de café Alquimia">
+          <p>"El café es la pócima que transforma las mañanas grises en días dorados."</p>
+          <p class="quote-author">— Café Alquimia</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Encuéntranos</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">— El laboratorio te espera —</p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="c-icon">📍</span>
+          <h4>Dirección</h4>
+          <p>Calle de los Alquimistas, 42<br>28001 Madrid</p>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">📞</span>
+          <h4>Teléfono</h4>
+          <p>+34 912 345 678</p>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">🕯️</span>
+          <h4>Horarios</h4>
+          <div class="hours-grid">
+            <span class="day">Lun - Vie</span>
+            <span class="time">08:00 - 21:00</span>
+            <span class="day">Sábado</span>
+            <span class="time">09:00 - 22:00</span>
+            <span class="day">Domingo</span>
+            <span class="time">10:00 - 18:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">✦ Alquimia ✦</div>
+      <div class="footer-divider"></div>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+      </div>
+      <p>&copy; 2026 Café Alquimia — Hecho con magia y café</p>
+    </div>
+  </footer>
+
+</body>
+</html>
